@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QuickPlate – Food Court Prototype</title>
+<style>
+:root{--o:#FF6B35;--g:#22C55E;--a:#F59E0B;--r:#EF4444;--b:#3B82F6;--t:#1F2937;--m:#6B7280;--l:#E5E7EB}
+*{box-sizing:border-box;margin:0;font-family:Inter,Poppins,system-ui,sans-serif}
+body{background:#EEF0F3;color:var(--t);padding:12px}
+button{cursor:pointer;border:0;font-weight:600;font-size:14px;border-radius:12px;padding:10px 14px;background:#fff;color:var(--t)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;margin-bottom:12px;font-size:13px}
+.bar button{border:1px solid var(--l)}
+.wrap{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;align-items:flex-start}
+.phone{width:390px;height:780px;border:10px solid #111;border-radius:40px;background:#FAFAFA;position:relative;overflow:hidden;display:flex;flex-direction:column}
+#scr{flex:1;overflow-y:auto;padding:14px;transition:background .4s}
+.nav{display:flex;border-top:1px solid var(--l);background:#fff}.nav button{flex:1;border-radius:0;background:#fff;color:var(--m)}.nav .on{color:var(--o)}
+.card{background:#fff;border-radius:16px;padding:12px;margin-bottom:10px;box-shadow:0 1px 4px #0001}
+.row{display:flex;align-items:center;gap:10px}.sp{justify-content:space-between}
+h2{font-size:20px}h3{font-size:15px}.sm{font-size:12px;color:var(--m)}
+.pri{background:var(--o);color:#fff;width:100%;padding:14px;font-size:16px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px}
+.chip{flex:none;border:1.5px solid var(--l);padding:8px 12px;font-size:13px;white-space:nowrap}
+.chip.sel{border-color:var(--o);background:#FFF1EB;color:var(--o)}
+.slot{flex:none;width:76px;border-radius:12px;border:2px solid var(--l);padding:8px 4px;text-align:center;background:#fff}
+.slot b{display:block;font-size:14px}.slot.sel{border-color:var(--o);box-shadow:0 0 0 2px #FF6B3533}
+.slot.g{border-top:5px solid var(--g)}.slot.a{border-top:5px solid var(--a)}.slot.r{border-top:5px solid var(--r)}.slot.full{opacity:.45;border-top:5px solid #9CA3AF;pointer-events:none}
+.img{width:62px;height:62px;border-radius:14px;background:linear-gradient(135deg,#FFE7DB,#FFD0B8);display:grid;place-items:center;font-size:34px;flex:none}
+.dot{display:inline-block;width:12px;height:12px;border:1.5px solid var(--g);padding:2px;border-radius:3px;vertical-align:middle}.dot:after{content:"";display:block;width:100%;height:100%;border-radius:50%;background:var(--g)}.dot.nv{border-color:#B45309}.dot.nv:after{background:#B45309}
+.add{background:#FFF1EB;color:var(--o);border:1.5px solid var(--o);padding:6px 16px}
+.step{display:flex;align-items:center;border:1.5px solid var(--o);border-radius:12px;overflow:hidden}.step button{padding:6px 12px;border-radius:0;background:#FFF1EB;color:var(--o)}.step span{padding:0 8px;font-weight:700}
+.so{opacity:.5}.tag{font-size:11px;padding:2px 8px;border-radius:99px;background:#FEF3C7;color:#92400E}
+.cartbar{position:absolute;left:12px;right:12px;bottom:62px;background:var(--o);color:#fff;border-radius:16px;padding:14px;display:flex;justify-content:space-between;font-weight:700;cursor:pointer;animation:up .3s}
+@keyframes up{from{transform:translateY(80px)}}
+.nudge{background:#ECFDF5;border:1px solid #A7F3D0;border-radius:14px;padding:10px;margin-bottom:10px;font-size:13px}
+.pay{border:1.5px solid var(--l);border-radius:12px;padding:10px;margin-bottom:8px;display:flex;gap:8px}.pay.sel{border-color:var(--o);background:#FFF1EB}
+.prog{display:flex;justify-content:space-between;margin:14px 0}.prog div{flex:1;text-align:center;font-size:12px;color:var(--m)}
+.prog i{display:grid;place-items:center;width:32px;height:32px;margin:0 auto 4px;border-radius:50%;background:var(--l);font-style:normal;transition:.4s}
+.prog .on{color:var(--t);font-weight:700}.prog .on i{background:var(--c);color:#fff}
+.tkt{background:#fff;border-radius:20px;padding:16px;text-align:center;border:2px dashed var(--l)}
+.big{font-size:54px;font-weight:800;line-height:1}.otp{letter-spacing:6px;font-size:26px;font-weight:800}
+.ready .tkt{border-color:var(--g);animation:pulse 1.2s infinite}@keyframes pulse{50%{box-shadow:0 0 0 10px #22C55E22}}
+#nb{position:absolute;top:-120px;left:10px;right:10px;background:#111;color:#fff;border-radius:16px;padding:12px;z-index:9;transition:top .5s;font-size:13px}#nb.show{top:10px}
+#ov{position:absolute;inset:0;background:#000a;display:none;align-items:flex-end;z-index:8}#ov.on{display:flex}
+.sheet{background:#fff;width:100%;border-radius:24px 24px 0 0;padding:20px;text-align:center}.sheet.c{margin:auto;width:84%;border-radius:24px}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.keys button{padding:14px;font-size:20px;background:#F3F4F6}
+.pins{display:flex;gap:10px;justify-content:center;margin:12px}.pins i{width:14px;height:14px;border-radius:50%;border:2px solid var(--t)}.pins i.f{background:var(--t)}
+.spin{width:44px;height:44px;border:5px solid var(--l);border-top-color:var(--o);border-radius:50%;margin:10px auto;animation:s 1s linear infinite}@keyframes s{to{transform:rotate(360deg)}}
+.ck{stroke-dasharray:60;stroke-dashoffset:60;animation:d .6s .2s forwards}@keyframes d{to{stroke-dashoffset:0}}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:99px;font-size:13px;opacity:0;transition:.3s;pointer-events:none;z-index:99}#toast.show{opacity:1}
+.vend{width:640px;max-width:100%;background:#111827;border-radius:24px;padding:16px;color:#fff}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.col{background:#1F2937;border-radius:14px;padding:8px;min-height:260px}
+.vc{background:#fff;color:var(--t);border-radius:12px;padding:10px;margin-bottom:8px;font-size:13px}.vc button{width:100%;margin-top:8px;padding:12px;color:#fff;font-size:15px}.vc input{width:100%;padding:8px;margin-top:6px;border:1px solid var(--l);border-radius:8px}
+.stats{display:flex;gap:10px;margin:10px 0;font-size:13px}.stats div{background:#1F2937;padding:8px 12px;border-radius:10px}
+</style></head><body>
+<div class="bar"><b>QuickPlate demo</b>
+<button onclick="rush()">🔥 Rush hour</button><button onclick="walkin()">➕ Walk-in order</button>
+<label>Kitchen speed <select id="sp" onchange="S.sp=+this.value"><option value="1">1x</option><option value="3" selected>3x</option><option value="8">8x</option></select></label>
+<label><input type="checkbox" checked onchange="S.auto=this.checked"> Auto kitchen</label><button onclick="location.reload()">Reset</button></div>
+<div class="wrap">
+<div class="phone"><div id="nb"></div><div id="scr"></div><div class="nav" id="nav"></div><div id="ov"></div></div>
+<div class="vend"><h2>Kitchen dashboard</h2><div class="stats" id="vs"></div><div class="cols" id="vc"></div>
+<div class="sm" style="color:#9CA3AF;margin-top:10px">Stock control</div><div class="chips" id="stk" style="margin-top:6px"></div></div></div>
+<div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s);
+const ST=['South Tiffin','Wok & Roll','Sip & Snack'];
+const I=[[1,'Masala Dosa',60,8,1,'🥞',0,12],[2,'Idli Vada Set',40,5,1,'🍘',0,15],[3,'Veg Fried Rice',80,10,1,'🍚',1,10],[4,'Chicken Roll',90,9,0,'🌯',1,8],[5,'Egg Noodles',85,10,0,'🍜',1,4],[6,'Filter Coffee',20,2,1,'☕',2,30],[7,'Cold Coffee',50,4,1,'🥤',2,20],[8,'Samosa (2)',25,3,1,'🥟',2,25],[9,'Lime Soda',30,2,1,'🍋',2,20]].map(a=>({id:a[0],n:a[1],p:a[2],t:a[3],v:a[4],e:a[5],s:a[6],st:a[7],out:0}));
+const booked=[2,3,5,7,9,10,8,6,4,3,2,1],CAP=10;
+const lab=i=>{let m=690+i*15,h=Math.floor(m/60);return(h>12?h-12:h)+':'+String(m%60).padStart(2,'0')};
+const lv=i=>booked[i]>=CAP?'full':booked[i]/CAP<.6?'g':booked[i]/CAP<.9?'a':'r';
+const est=i=>Math.round(booked[i]*1.3)+3;
+const S={scr:'menu',mode:'pre',slot:4,cart:{},pay:'UPI',orders:[],nid:42,walk:6,auto:true,sp:3,stall:-1,pin:'',cur:null,friends:0};
+const it=id=>I.find(x=>x.id==id);
+const cnt=()=>Object.values(S.cart).reduce((a,b)=>a+b,0);
+const tot=()=>Object.entries(S.cart).reduce((a,[i,q])=>a+it(i).p*q,0);
+const wait=()=>Math.round(3+S.walk*.6+S.orders.filter(o=>o.st<2).reduce((a,o)=>a+o.prep,0)/2);
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2200)}
+function beep(){try{const c=new AudioContext(),o=c.createOscillator();o.connect(c.destination);o.frequency.value=880;o.start();o.stop(c.currentTime+.18)}catch(e){}}
+function notif(t){const n=$('#nb');n.innerHTML='🔔 <b>QuickPlate</b><br>'+t;n.classList.add('show');beep();setTimeout(()=>n.classList.remove('show'),4500)}
+function go(s,id){S.scr=s;if(id)S.cur=id;render()}
+function add(id,d){const x=it(id),q=(S.cart[id]||0)+d;if(q<=0)delete S.cart[id];else if(q<=x.st)S.cart[id]=q;else toast('Only '+x.st+' left');render()}
+function again(){add(1,1);add(6,1);toast('Added your last order')}
+function qr(seed){let s=+seed,r=()=>(s=s*9301+49297)%233280/233280,h='';for(let y=0;y<17;y++)for(let x=0;x<17;x++){const f=(x<5&&y<5)||(x>11&&y<5)||(x<5&&y>11);const k=f?(x%4==0||y%4==0||x%4==4||y%4==4||(x%4==2&&y%4==2)||(x>11&&(x-12)%4==2&&y%4==2)||(y>11&&x%4==2&&(y-12)%4==2)):r()>.5;if(k)h+=`<rect x="${x*6}" y="${y*6}" width="6" height="6"/>`}return`<svg viewBox="0 0 102 102" width="130" height="130">${h}</svg>`}
+function render(){
+ const sc=$('#scr');sc.style.background='';let h='';
+ if(S.scr=='menu'){
+  h=`<h2>Hi, Arun 👋</h2><div class="card row sp" style="margin-top:10px"><span>⏱ Current wait</span><b id="wt">~${wait()} min</b></div>
+  <div class="row" style="margin-bottom:8px"><button class="chip ${S.mode=='now'?'sel':''}" style="flex:1" onclick="S.mode='now';render()">Order now</button><button class="chip ${S.mode=='pre'?'sel':''}" style="flex:1" onclick="S.mode='pre';render()">Pre-book a slot</button></div>`;
+  if(S.mode=='pre'){h+=`<div class="chips">`+booked.map((b,i)=>`<div class="slot ${lv(i)} ${S.slot==i?'sel':''}" onclick="S.slot=${i};render()"><b>${lab(i)}</b><span class="sm">${lv(i)=='full'?'Full':(CAP-b)+' left'}</span></div>`).join('')+`</div>`;
+   const bi=booked.indexOf(Math.min(...booked.slice(S.slot)));
+   if(lv(S.slot)!='g'&&lv(S.slot)!='full'){const j=booked.findIndex((b,i)=>i>S.slot&&lv(i)=='g');if(j>0)h+=`<div class="nudge">💡 Move to <b>${lab(j)}</b> and save about <b>${est(S.slot)-est(j)} min</b> of waiting. <button class="add" onclick="S.slot=${j};render()" style="padding:4px 10px;margin-left:6px">Switch</button></div>`}}
+  h+=`<div class="card row sp" onclick="again()" style="cursor:pointer"><div><h3>Order again</h3><span class="sm">Masala Dosa + Filter Coffee · ₹80</span></div><button class="add">+ Add</button></div>
+  <div class="chips">`+['All',...ST].map((s,i)=>`<button class="chip ${S.stall==i-1?'sel':''}" onclick="S.stall=${i-1};render()">${s}</button>`).join('')+`</div>`;
+  h+=I.filter(x=>S.stall<0||x.s==S.stall).map(x=>{const q=S.cart[x.id]||0,o=x.out||x.st<=0;return`<div class="card row ${o?'so':''}"><div class="img">${x.e}</div><div style="flex:1"><span class="dot ${x.v?'':'nv'}"></span> <b>${x.n}</b><div class="sm">${ST[x.s]} · ${x.t} min</div><div class="row sp" style="margin-top:6px"><b>₹${x.p}</b>${o?'<span class="tag">Sold out</span>':x.st<=5?'<span class="tag">Selling fast</span>':''}${o?'':q?`<div class="step"><button onclick="add(${x.id},-1)">−</button><span>${q}</span><button onclick="add(${x.id},1)">+</button></div>`:`<button class="add" onclick="add(${x.id},1)">Add</button>`}</div></div></div>`}).join('')+'<div style="height:70px"></div>';
+ }
+ if(S.scr=='checkout'){
+  h=`<button onclick="go('menu')" style="padding:4px 0">← Menu</button><h2 style="margin:6px 0 10px">Your order</h2>`;
+  h+=Object.entries(S.cart).map(([i,q])=>{const x=it(i);return`<div class="card row sp"><span>${x.e} <b>${x.n}</b><br><span class="sm">₹${x.p} each</span></span><div class="step"><button onclick="add(${i},-1)">−</button><span>${q}</span><button onclick="add(${i},1)">+</button></div></div>`}).join('')||'<div class="card">Your cart is empty. Add something tasty from the menu.</div>';
+  if(S.friends)h+=`<div class="nudge">👥 Riya and Kabir joined your table. One pickup code for everyone.</div>`;
+  h+=`<button class="chip" style="width:100%;margin-bottom:10px" onclick="group()">👥 Start group order</button>
+  <div class="card row sp"><span>🕒 Pickup</span><b>${S.mode=='pre'?lab(S.slot)+' slot':'As soon as ready (~'+wait()+' min)'}</b></div><h3 style="margin:10px 0 6px">Pay with</h3>`+['UPI','Card','Wallet','Counter'].map(m=>`<div class="pay ${S.pay==m?'sel':''}" onclick="S.pay='${m}';render()">${{UPI:'📱 UPI (arun@okbank)',Card:'💳 Debit card •••• 4417',Wallet:'👛 Campus wallet · ₹320',Counter:'🏪 Pay at counter'}[m]}</div>`).join('')+
+  `<div class="card"><div class="row sp"><span>Subtotal</span><span>₹${tot()}</span></div><div class="row sp"><b>Total</b><b>₹${tot()}</b></div></div><p class="sm" style="margin-bottom:10px">Free cancel until the kitchen starts. Pre-booked orders are released 10 minutes after the slot.</p><button class="pri" ${cnt()?'':'disabled'} onclick="pay()">Pay ₹${tot()}</button><div style="height:20px"></div>`;
+ }
+ if(S.scr=='track'){
+  const o=S.orders.find(x=>x.id==S.cur);
+  if(!o)h='<div class="card">No active order.</div>';else{
+  const c=['#3B82F6','#F59E0B','#22C55E'];
+  if(o.st==2)sc.style.background='#DCFCE7';
+  h=`<button onclick="go('orders')" style="padding:4px 0">← Orders</button><h2>${['Order received','Being prepared','Ready for pickup!','Picked up'][o.st]}</h2><p class="sm">${o.st<2?'Estimated ready in about '+Math.max(1,Math.round(o.prep*(2-o.st)/2+2))+' min':o.st==2?'Show this ticket at the counter':'Enjoy your meal'}</p>
+  <div class="prog" style="--c:${c[Math.min(o.st,2)]}">${['Received','Preparing','Ready'].map((l,i)=>`<div class="${o.st>=i?'on':''}"><i>${o.st>i||o.st==3?'✓':i+1}</i>${l}</div>`).join('')}</div>
+  <div class="${o.st==2?'ready':''}"><div class="tkt"><div class="sm">Order number</div><div class="big">#${o.id}</div><div style="margin:10px 0">${qr(o.otp)}</div><div class="sm">Pickup code</div><div class="otp">${o.otp}</div><div class="sm" style="margin-top:8px">${o.items.map(i=>i.q+'× '+i.n).join(', ')}<br>${o.slot!=null?'Slot '+lab(o.slot):'Order now'} · Paid ₹${o.tot} (${o.pay})</div></div></div>`;
+  if(o.st==3)h+=`<div class="card" style="margin-top:10px;text-align:center"><b>Rate your meal</b><div style="font-size:28px;margin-top:6px">`+[1,2,3,4,5].map(n=>`<span onclick="toast('Thanks for rating ${n}★')" style="cursor:pointer">⭐</span>`).join('')+`</div></div>`;}
+ }
+ if(S.scr=='orders'){h='<h2 style="margin-bottom:10px">Your orders</h2>'+(S.orders.length?S.orders.map(o=>`<div class="card row sp" onclick="go('track',${o.id})" style="cursor:pointer"><div><b>#${o.id}</b> · ₹${o.tot}<div class="sm">${o.items.map(i=>i.n).join(', ')}</div></div><span class="tag">${['Received','Preparing','Ready','Done'][o.st]}</span></div>`).join(''):'<div class="card">No orders yet. Your first one is a few taps away.</div>')}
+ sc.innerHTML=h;
+ if(S.scr=='menu'&&cnt())sc.insertAdjacentHTML('afterend','');
+ document.querySelectorAll('.cartbar').forEach(e=>e.remove());
+ if(S.scr=='menu'&&cnt()){const b=document.createElement('div');b.className='cartbar';b.onclick=()=>go('checkout');b.innerHTML=`<span>${cnt()} item${cnt()>1?'s':''} · ₹${tot()}</span><span>View cart</span>`;$('.phone').appendChild(b)}
+ $('#nav').innerHTML=[['menu','🍽 Menu'],['orders','🧾 Orders']].map(([k,l])=>`<button class="${S.scr==k||(k=='menu'&&S.scr=='checkout')||(k=='orders'&&S.scr=='track')?'on':''}" onclick="go('${k}')">${l}</button>`).join('');
+ vendor();
+}
+function group(){toast('Group link copied');setTimeout(()=>{S.friends=2;add(7,1);notif('Riya added Cold Coffee to your table')},1800)}
+function ov(h,c){const e=$('#ov');e.className=h?'on':'';e.innerHTML=h?`<div class="sheet ${c||''}">${h}</div>`:''}
+function pay(){if(S.pay=='Counter')return proc();S.pin='';pin()}
+function pin(){ov(`<h3>${S.pay=='Card'?'Enter card PIN':S.pay=='Wallet'?'Confirm wallet payment':'Enter UPI PIN'}</h3><p class="sm">Paying ₹${tot()} to QuickPlate Food Court</p><div class="pins">${[0,1,2,3].map(i=>`<i class="${i<S.pin.length?'f':''}"></i>`).join('')}</div><div class="keys">${[1,2,3,4,5,6,7,8,9,'✕',0,'⌫'].map(k=>`<button onclick="key('${k}')">${k}</button>`).join('')}</div>`)}
+function key(k){if(k=='✕')return ov('');if(k=='⌫')S.pin=S.pin.slice(0,-1);else if(S.pin.length<4)S.pin+=k;pin();if(S.pin.length==4)setTimeout(proc,250)}
+function proc(){ov('<div class="spin"></div><b>Processing payment…</b><p class="sm">Please do not close the app</p>','c');setTimeout(()=>{ov(`<svg width="80" height="80" viewBox="0 0 80 80"><circle cx="40" cy="40" r="36" fill="#22C55E"/><path class="ck" d="M24 41l11 11 21-23" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><h2 style="margin-top:8px">Payment successful</h2><p class="sm">₹${tot()} · ${S.pay=='Counter'?'Pay at counter':'Txn '+Math.floor(Math.random()*9e9+1e9)}</p>`,'c');setTimeout(()=>{ov('');place()},1700)},1700)}
+function place(){const items=Object.entries(S.cart).map(([i,q])=>({...it(i),q}));items.forEach(i=>it(i.id).st-=i.q);if(S.mode=='pre')booked[S.slot]=Math.min(CAP,booked[S.slot]+1);
+ mk(items,tot(),S.mode=='pre'?S.slot:null,S.pay);S.cart={};S.friends=0;S.cur=S.orders[0].id;S.scr='track';render()}
+function mk(items,t,slot,pay){const o={id:S.nid++,items,tot:t,slot,pay,st:0,age:0,otp:String(Math.floor(Math.random()*9000+1000)),prep:Math.max(...items.map(i=>i.t))};S.orders.unshift(o);beep();return o}
+function walkin(){const x=I[Math.floor(Math.random()*I.length)];mk([{...x,q:1}],x.p,null,'Counter');toast('New walk-in order');render()}
+function rush(){S.walk=20;for(let i=0;i<booked.length;i++)booked[i]=Math.min(CAP,booked[i]+3);toast('Rush hour! Slots are filling up');render()}
+function setSt(o,s){o.st=s;if(s==2)notif(`Order #${o.id} is ready. Show code ${o.otp} at counter 2.`);render()}
+function vendor(){const L=['New','Preparing','Ready'];
+ $('#vs').innerHTML=`<div>In queue: <b>${S.orders.filter(o=>o.st<2).length}</b></div><div>Wait: <b>~${wait()} min</b></div><div>Slots ≥90% full: <b>${booked.filter(b=>b/CAP>=.9).length}</b></div>`;
+ $('#vc').innerHTML=L.map((l,c)=>`<div class="col"><b>${l}</b><br><br>`+S.orders.filter(o=>o.st==c).map(o=>`<div class="vc"><b>#${o.id}</b> · ${o.slot!=null?lab(o.slot):'ASAP'}<br>${o.items.map(i=>i.q+'× '+i.n).join(', ')}${c==2?`<input id="o${o.id}" placeholder="Enter pickup code" inputmode="numeric">`:''}<button style="background:${['#3B82F6','#F59E0B','#22C55E'][c]}" onclick="${c==2?`hand(${o.id})`:`setSt(S.orders.find(x=>x.id==${o.id}),${c+1})`}">${['Accept','Mark ready','Hand over'][c]}</button></div>`).join('')+`</div>`).join('');
+ $('#stk').innerHTML=I.map(x=>`<button class="chip" style="background:${x.out?'#EF4444':'#1F2937'};color:#fff;border-color:#374151" onclick="it(${x.id}).out^=1;render()">${x.e} ${x.out?'Sold out':'Available'}</button>`).join('')}
+function hand(id){const o=S.orders.find(x=>x.id==id);if($('#o'+id).value!=o.otp)return toast('Wrong code. Check the student ticket.');o.st=3;toast('Order #'+id+' handed over');render()}
+setInterval(()=>{S.walk=Math.max(2,Math.min(20,S.walk+Math.round(Math.random()*4-2.2)));const w=$('#wt');if(w)w.textContent='~'+wait()+' min';
+ if(S.auto)S.orders.forEach(o=>{if(o.st>1)return;o.age+=S.sp;if(o.st==0&&o.age>=4)setSt(o,1);else if(o.st==1&&o.age>=4+Math.min(14,o.prep*1.4))setSt(o,2)})},1000);
+render();
+</script></body></html>
